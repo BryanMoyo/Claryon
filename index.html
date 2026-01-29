@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CLARYON — Clarity for Complex Systems</title>
+
+<!-- JetBrains Mono font -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* Reset + font */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'JetBrains Mono', SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+
+body {
+background: #DBDBDD; /* light gray background */
+color: #000000;
+overflow-x: hidden;
+}
+
+/* ================== TOP NAVIGATION BAR ================== */
+nav.topbar {
+position: fixed;
+top: 0;
+width: 100%;
+height: 60px;
+background: rgba(182, 182, 188, 0.85); /* slightly translucent */
+backdrop-filter: blur(1px); /* glass effect */
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 24px;
+z-index: 100;
+}
+
+.nav-left {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.nav-left img {
+width: 40px;
+height: auto;
+}
+
+.nav-left .brand-text {
+font-weight: 700;
+font-size: 1.2rem;
+color: #737373;
+}
+
+.nav-right {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+cursor: pointer;
+}
+
+/* Video Background */
+.hero {
+position: relative;
+height: 100vh;
+width: 100%;
+overflow: hidden;
+padding-top: 60px; /* push content below fixed nav */
+}
+
+.hero video {
+position: absolute;
+top: 50%;
+left: 50%;
+min-width: 100%;
+min-height: 100%;
+transform: translate(-50%, -50%);
+object-fit: cover;
+z-index: 1;
+filter: brightness(2.5);
+}
+
+/* Overlay */
+.overlay {
+position: absolute;
+inset: 0;
+z-index: 2;
+background: radial-gradient(
+circle at center,
+rgba(0,0,0,0.05) 0%,
+rgba(0,0,0,0.15) 70%
+);
+}
+
+/* Content */
+.content {
+position: relative;
+z-index: 3;
+height: 100%;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 0 24px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.logo {
+width: 120px;
+margin-bottom: 32px;
+opacity: 0;
+}
+
+h1 {
+font-size: clamp(2.5rem, 5vw, 4.2rem);
+font-weight: 600;
+letter-spacing: -1px;
+margin-bottom: 24px;
+}
+
+h1 .clarity {
+color: #EA603F; /* "Clarity" in orange-red */
+}
+
+h1 .subtitle {
+color: #000000; /* "For Complex Systems" in black */
+}
+
+p {
+font-size: clamp(1.1rem, 2vw, 1.35rem);
+line-height: 1.6;
+max-width: 820px;
+margin-bottom: 48px;
+color: #4F4E4D; /* paragraph color */
+}
+
+/* Make ↳ arrows red */
+p span.arrow, .btn span.arrow {
+color: #D40012;
+font-weight: 600;
+}
+
+/* CTA Buttons (Transparent with #EA603F borders) */
+.cta {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.btn {
+padding: 14px 28px;
+border-radius: 6px;
+font-size: 0.95rem;
+letter-spacing: 0.3px;
+cursor: pointer;
+transition: all 0.25s ease;
+text-decoration: none;
+background: transparent;
+border: 2px solid #EA603F; /* orange-red border */
+color: #EA603F; /* match text color */
+}
+
+.btn:hover {
+background: #EA603F;
+color: #ffffff;
+}
+
+/* Section below hero */
+.section {
+padding: 120px 24px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 32px;
+}
+
+.card {
+background: rgba(0,0,0,0.03);
+border: 1px solid rgba(0,0,0,0.1);
+border-radius: 10px;
+padding: 28px;
+transition: all 0.3s ease;
+}
+
+.card:hover {
+border-color: rgba(0,0,0,0.2);
+transform: translateY(-4px);
+}
+
+.card h3 {
+font-size: 1.2rem;
+margin-bottom: 12px;
+color: #000000; /* black */
+}
+
+.card p {
+font-size: 0.95rem;
+opacity: 0.85;
+margin: 0;
+color: #4F4E4D; /* paragraph text */
+}
+
+footer {
+padding: 40px 24px;
+text-align: center;
+font-size: 0.85rem;
+opacity: 0.6;
+color: #000000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<nav class="topbar">
+<div class="nav-left">
+<img src="clarion-logo.png" alt="Clarion Logo">
+<span class="brand-text">CLARYON®</span>
+</div>
+<div class="nav-right">
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<video autoplay muted loop playsinline>
+<source src="clarion-bg.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
+<img src="clarion-logo.png" alt="Clarion Logo" class="logo"/>
+
+<h1>
+<span class="clarity">Clarity</span> <span class="subtitle">For Complex Systems</span>
+</h1>
+
+<p>
+<span class="arrow">ツ</span> Claryon is a unified intelligence layer for enterprises.
+One adaptable data platform that integrates into any sector —
+healthcare, insurance, education, government, CRM, or operations,
+revealing how every part of your organization truly interacts.
+</p>
+
+<div class="cta">
+<a href="#" class="btn"><span class="arrow">↳</span> Request Access</a>
+<a href="#" class="btn"><span class="arrow">↳</span> See Use Cases</a>
+</div>
+</div>
+</section>
+
+<!-- USE CASES -->
+<section class="section">
+<div class="grid">
+<div class="card">
+<h3>Healthcare & Insurance</h3>
+<p>
+<span class="arrow">↳</span> Track patients, claims, providers, assets, and outcomes in a single
+operational view — from clinic to payer.
+</p>
+</div>
+
+<div class="card">
+<h3>CRM & Applications</h3>
+<p>
+<span class="arrow">↳</span> Convert Clarion into a high-signal CRM or application intake system
+with real-time insight across users, workflows, and performance.
+</p>
+</div>
+
+<div class="card">
+<h3>Education Platforms</h3>
+<p>
+<span class="arrow">↳</span> Monitor students, institutions, finances, and outcomes across regions,
+programs, and timelines — all in one dashboard.
+</p>
+</div>
+
+<div class="card">
+<h3>Custom by Design</h3>
+<p>
+<span class="arrow">↳</span> Clarion is not a product — it’s a foundation.
+We configure it entirely around your operational reality.
+</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 CLARYON. Built for insight. Designed for Scale.
+</footer>
+
+</body>
+</html>
